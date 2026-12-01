@@ -13,10 +13,14 @@
 #'              given year. For questions of type 'selectMultiple' prior to
 #'              2019, this value will be unique for each option. For years 2019
 #'              and later, this will be the same as qname.
+#' @param questionID Question ID number. For some years the survey gives an ID
+#'                   number to a question (such as years that used Alchemer to
+#'                   run the survey). Enter the ID number here.  If there is no
+#'                   ID number, enter NULL. This value defaults to NULL.
 #' @param questionText The full text of the question as it was asked.
 #' @param questionType Type of the question. One of "selectOne",
 #'                     "selectMultiple", "selectScale", "textBoxNumeric",
-#'                     textBoxCharacter".
+#'                     "textBoxCharacter".
 #' @param responses Question responses. For "selectOne" and "selectMultiple"
 #'                  questions, the text for possible response selections
 #'                  as they were provided in the question for that year. For
@@ -61,6 +65,7 @@
 #' virgin25 <- man(qname = "virgin",
 #'                 year = 2025,
 #'                 dname = "virgin",
+#'                 questionID = 6,
 #'                 questionText = "Was this your first time visiting Black Rock City?",
 #'                 questionType = "selectOne",
 #'                 responses = c("Yes, it was my first time",
@@ -137,7 +142,7 @@
 #' # Concatenate man objects (are many mans a men?)
 #' virginMan <- virgin25 + virgin19
 #'
-man <- function(qname, year, dname, questionText, questionType,
+man <- function(qname, year, dname, questionID = NA, questionText, questionType,
                          responses = NULL, rname = NULL, scaleOptions = NULL,
                          reportingValues = NULL, writeIn = NULL,
                          notes.qname = NA, notes.year = NA){
@@ -188,6 +193,7 @@ man <- function(qname, year, dname, questionText, questionType,
     stop("Question type must be one of 'selectOne', 'selectMultiple', 'selectScale',
          'textBoxNumeric', 'textBoxCharacter'. See ?man for details.")
   }
+  #TODO check rname, reportingValues, and responses are the same length
   responseList <- makeResponseList(questionType = questionType,
                                    responses = responses,
                                    reportingValues = reportingValues,
@@ -199,12 +205,13 @@ man <- function(qname, year, dname, questionText, questionType,
 
   #Create single year entry for a question
   yearList <- list(list(year = year,
-                    dname = dname,
-                   questionText = questionText,
-                   questionType = questionType,
-                   responses = responseList,
-                   writeIn = writeIn,
-                   notes = notes.year))
+                        dname = dname,
+                        questionID = questionID,
+                        questionText = questionText,
+                        questionType = questionType,
+                        responses = responseList,
+                        writeIn = writeIn,
+                        notes = notes.year))
   names(yearList) <- paste0("census", year)
 
   #Create output

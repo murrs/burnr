@@ -14,9 +14,7 @@ man(
   rname = NULL,
   scaleOptions = NULL,
   reportingValues = NULL,
-  writeInResponses = NULL,
-  writeInTypes = NULL,
-  wname = NULL,
+  writeIn = NULL,
   notes.qname = NA,
   notes.year = NA
 )
@@ -48,9 +46,12 @@ as they were provided in the question for that year. For
 "textBox..." questions this should be NULL.}
 
 \item{rname}{Response name. For "selectOne" and "selectMutliple" questions,
-the text used to reference the response or sub-question in the
-cleaned and weighted data file. For "textBox..." question this
-should be NULL.}
+the alias names to refer tp the response in the cleaned and
+weighted data file. For "selectScale" questions this should
+be the alias name for the sub questions or categories. For
+"textBox..." questions this should be NULL. See details for
+style suggestions when creating the rnames when they do not
+previously exist.}
 
 \item{scaleOptions}{For "selectScale" questions, the text or numeric values
 for scale options as they were shown on the survey.}
@@ -61,16 +62,13 @@ used in prior years. For "selectScale" questions this
 is the values used to store the scale options. For
 "textBox..." questions this should be NULL.}
 
-\item{writeInResponses}{Character vector of responses that have a write-in
-option. This should be a subset of fields provided
-in responses. This should be NULL for "textBox..."
-questions.}
-
-\item{writeInTypes}{A character vector of the same length as writeInRespones.
-Values specify the type of write-in question, either "character" or "numeric".}
-
-\item{wname}{Write-in name. Name used to refer to write-in responses in
-cleaned and weighted data files.}
+\item{writeIn}{Named character vector. Names are the rname values
+that of response options that have an additional
+text box option. Values should either be 'character',
+'numeric' or a regular expression. If a regular
+expression is supplied the entered write-in response
+will return NA if it is not matched by the given
+regular expression.}
 
 \item{notes.qname}{Notes for a question that are pertinent to all years. This
 will be combined with the same field across all years
@@ -84,6 +82,9 @@ A 'man' object.
 \description{
 The function man() creates a metadata and notes (man) object
 which describes the format of a question from the Black Rock City Census.
+}
+\details{
+TODO
 }
 \examples{
 # 'selectOne' type question no write-in
@@ -123,9 +124,7 @@ raceEth25 <- man(qname = "raceEth",
                            "hispanic",
                            "other"),
                 reportingValues = c(2, 1, 5, 8, 4, 7, 4, 6),
-                writeInResponses = c("Other (please specify):"),
-                wname = "other",
-                writeInTypes = c("character"),
+                writeIn = c(other = "character"),
                 notes.qname = "The options for this question are based on
                                the recommendations of the US Census.  The
                                options were updated in 2022.")
